@@ -7,6 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import org.testng.annotations.AfterClass;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
@@ -24,26 +25,19 @@ public class Listerner_Class implements ITestListener {
 
 	@Override
 	public void onTestSuccess(ITestResult result) {
-
 		test.pass("Test Passed");
-		
-
 		try {
 			String path = ScreenshotUtil.captureScreenshot(BaseTest.getDriver(), result.getMethod().getMethodName());
 			test.addScreenCaptureFromPath(path);
-
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 		System.out.println("Test Passed: " + result.getName());
 	}
 
 	@Override
 	public void onTestFailure(ITestResult result) {
-		;
-
 		try {
 			String path = ScreenshotUtil.captureScreenshot(BaseTest.getDriver(), result.getMethod().getMethodName());
 			test.addScreenCaptureFromPath(path);
@@ -66,13 +60,10 @@ public class Listerner_Class implements ITestListener {
 		System.out.println("Execution Started");
 	}
 
-	@Override
+	@Override @AfterClass
 	public void onFinish(ITestContext context) {
-
 		extent.flush();
-
 		File report = new File(System.getProperty("user.dir") + File.separator + "ExtentReport.html");
-
 		System.out.println("Report Exists: " + report.exists());
 		System.out.println("Execution Finished");
 	}
