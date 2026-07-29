@@ -13,7 +13,7 @@ import org.testng.annotations.Test;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 @Listeners(Listerner_Class.class)
-public class TestClass extends BaseTest {
+public class TestClass1 extends BaseTest {
 
 	@Test(priority=0,suiteName="Regression")
 	public void launchGoogleApp() {

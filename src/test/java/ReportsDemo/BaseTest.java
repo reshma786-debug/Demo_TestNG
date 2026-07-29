@@ -19,23 +19,31 @@ public class BaseTest {
 		return driver;
 	}
 
+	// executed before suite execution this suite contains many classes.
 	@BeforeSuite
 	public void beforeSuite() {
 		System.out.println("TestNG runs the test cases");
 	}
 
+	// execute a method once before any @Test methods
 	@BeforeTest
 	public void login() {
 		WebDriverManager.chromedriver().setup();
 		driver = new ChromeDriver();
 	}
 
-	//exactly once immediately before each individual @Test method
-	@BeforeMethod
+	@BeforeClass
 	public void setup() {
 		driver.get("https://www.google.com");
 	}
-	
+
+	// exactly once immediately before each individual @Test method
+	@BeforeMethod
+	public void maximizeWindow() {
+		driver.manage().window().maximize();
+	}
+
+	// execute a method once before any @Test methods
 	@AfterTest
 	public void tearDown() {
 		if (driver != null) {
