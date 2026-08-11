@@ -8,6 +8,7 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
@@ -17,6 +18,8 @@ public class Listerner_Class implements ITestListener {
 	ExtentReports extent = ExtentManager.getReport();
 	ExtentTest test;
 
+	// runs once before any test methods in the current class
+	@BeforeClass
 	@Override
 	public void onTestStart(ITestResult result) {
 		test = extent.createTest(result.getMethod().getMethodName());
@@ -60,7 +63,8 @@ public class Listerner_Class implements ITestListener {
 		System.out.println("Execution Started");
 	}
 
-	@Override @AfterClass
+	@Override
+	@AfterClass
 	public void onFinish(ITestContext context) {
 		extent.flush();
 		File report = new File(System.getProperty("user.dir") + File.separator + "ExtentReport.html");
