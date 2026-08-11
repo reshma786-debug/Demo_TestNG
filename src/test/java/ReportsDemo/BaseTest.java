@@ -19,7 +19,7 @@ public class BaseTest {
 		return driver;
 	}
 
-	// executed before suite execution this suite contains many classes.
+	// execute before suite execution this suite contains many classes
 	@BeforeSuite
 	public void beforeSuite() {
 		System.out.println("TestNG runs the test cases");
@@ -27,15 +27,15 @@ public class BaseTest {
 
 	// execute a method once before any @Test methods
 	@BeforeTest
-	public void login() {
+	public void setup() {
 		WebDriverManager.chromedriver().setup();
 		driver = new ChromeDriver();
 	}
 
-	@BeforeClass
-	public void setup() {
-		driver.get("https://www.google.com");
-	}
+	
+	/*
+	 * public void setup() { driver.get("https://www.google.com"); }
+	 */
 
 	// exactly once immediately before each individual @Test method
 	@BeforeMethod
